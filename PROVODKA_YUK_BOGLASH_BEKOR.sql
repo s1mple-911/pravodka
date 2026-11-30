@@ -263,7 +263,7 @@ as $ybt$
            limit 1
         ) kl on true
         left join accounts ka on ka.id = kl.account_id
-        left join profiles pr on pr.id = e.created_by
+        left join profiles pr on pr.id::text = e.created_by::text   -- 2026-11-30: entry.created_by TEXT (uuid emas)
        where ey.yuk_id = p_yuk_id
          and e.is_deleted = false
     ) x;
