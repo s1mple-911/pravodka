@@ -2188,3 +2188,16 @@ Manba — n8n `aros` bazasi, Aros'ga bormaydi: webhook **`aros-provodka-5kunlik-
   shu kassa webhook javobida `reja:{"YYYY-MM":{yarim1_uzs,yarim2_uzs,filiallar}}` (`Get Reja` node, executeOnce). Sahifada `AROS_REJA`/`rejaOf(iso)`:
   kunlik = yarim oy rejasi / yarim oy kunlari (1–15 → 15, 16–oxiri → qolgani), USD kun kursi (`kursFor`) yoki `USD_NOW` (conv_baza_kurs).
   Bor bo'lsa `beshkunlik_reja` o'rniga ishlatiladi va Reja katagi tahrirlanmaydi (`.auto`, toast); yo'q oyda eski qo'lda reja.
+
+### Sahifa qorovullari ROL (RBAC) ruxsatini ham ko'radi (2026-11-30, `PROVODKA_PAGE_OK_ROL_20261130.sql`, RUN kutilmoqda)
+
+Sherdil Saidov: So'rovlar ochiladi, lekin «Sorovlar sahifasi ruxsatingizda yoq» (42501). `my_perms()` (RBAC) sahifani
+user_perms.allowed_pages ∪ rol amallari deb beradi; `sorov_page_ok`/`jurnal_page_ok`/`xm_page_ok`/`ehson_page_ok`/`qarz_ob_page_ok`
+esa RBAC'dan oldin yozilgan — FAQAT user_perms.allowed_pages ni tekshirardi (perm_has_page ikkinchi qavatiga yetmasdan false).
+Yechim: ichki `_page_ok_rol(uid,key)` (allowed_pages YOKI `rbac_my(uid)->amallar`; rbac_my yo'q bazada faqat allowed_pages), beshala
+qorovul shunga o'tdi — imzo/grant/admin/anon qoidalari o'zgarmagan, `qarz_page_ok` (sorov_page_ok qobig'i) avtomat. 🔴 Yangi `*_page_ok`
+yozilsa allowed_pages ni to'g'ridan o'qima — `_page_ok_rol` yoki `perm_has_page` ishlat. Lokal PG17 stub bilan sinalgan.
+🔴 `PROVODKA_YUK_BOGLASH_QISMAN.sql` (28.10) HECH QACHON RUN QILINMAGAN (30.11 tekshiruv: yuk_boglash_qisman/_yuk_tannarx_kalit/
+yuk_boglash_koplik_qisman PGRST202), lekin `PROVODKA_YUK_AVANS_YETKAZUVCHI.sql` (RUN 07.11) `yuk_kutayotgan_v2` ga `qisman:true`
+ni qattiq yozgan → yuklar sahifasi qisman bog'lashni «bor» deb RPC chaqiradi → «SQL RUN qilinmagan» xabari. RUN tartibi:
+QISMAN.sql → so'ng AVANS_YETKAZUVCHI.sql QAYTA (QISMAN yuk_kutayotgan_v2 ni `yetkazuvchi`siz eski nusxa bilan bosadi).
