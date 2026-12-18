@@ -477,3 +477,28 @@
   // Keshdan darrov qo'llash — sahifa miltillamasin (RPC javobini kutmaymiz)
   fromCache();
 })();
+
+/* =====================================================================
+   2026-12-19 — Provodka FAQAT KO'RISH uchun (arxiv).
+   Barcha yozuvlar TaskFix Finance'da. Baza yozishni rad etadi
+   (public._faqat_oqish triggerlari); bu yozuv faqat odamga xabar.
+   ===================================================================== */
+(function () {
+  'use strict';
+  function show() {
+    if (!document.body || document.getElementById('prov-faqat-oqish')) return;
+    var b = document.createElement('div');
+    b.id = 'prov-faqat-oqish';
+    b.setAttribute('role', 'status');
+    b.textContent = 'Provodka faqat ko‘rish uchun. Barcha yozuvlar endi TaskFix Finance’da.';
+    b.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:2147483647;' +
+      'background:#b42318;color:#fff;font:600 13px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif;' +
+      'padding:7px 12px;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.25)';
+    document.body.appendChild(b);
+    var h = b.offsetHeight || 32;
+    var cur = parseFloat(getComputedStyle(document.body).paddingTop) || 0;
+    document.body.style.paddingTop = (cur + h) + 'px';
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', show);
+  else show();
+})();
